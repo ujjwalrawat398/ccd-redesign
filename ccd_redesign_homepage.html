@@ -1,0 +1,630 @@
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600&display=swap');
+
+  :root {
+    --espresso: #1A0F0A;
+    --dark-roast: #120B07;
+    --cream: #F2E8DC;
+    --warm-white: #FAF6F0;
+    --caramel: #C8873A;
+    --caramel-light: #E8A85A;
+    --sage: #6B7C5C;
+    --muted: #8A7A6E;
+    --border-warm: rgba(200,135,58,0.2);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  .ccd-wrap {
+    font-family: 'Inter', sans-serif;
+    background: var(--espresso);
+    color: var(--cream);
+    overflow-x: hidden;
+    min-height: 100vh;
+  }
+
+  /* NAV */
+  .ccd-nav {
+    position: sticky; top: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 2rem;
+    height: 64px;
+    background: rgba(26,15,10,0.85);
+    backdrop-filter: blur(16px);
+    border-bottom: 0.5px solid var(--border-warm);
+  }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem; font-weight: 700;
+    color: var(--caramel);
+    letter-spacing: 0.05em;
+  }
+  .nav-logo span { color: var(--cream); font-style: italic; }
+  .nav-links {
+    display: flex; gap: 2rem; list-style: none;
+  }
+  .nav-links a {
+    text-decoration: none;
+    font-size: 0.8rem; font-weight: 500;
+    color: var(--muted);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+    cursor: pointer;
+  }
+  .nav-links a:hover { color: var(--caramel); }
+  .nav-cta {
+    background: var(--caramel);
+    color: var(--espresso) !important;
+    padding: 0.45rem 1.2rem;
+    border-radius: 2px;
+    font-weight: 600 !important;
+  }
+  .nav-cta:hover { background: var(--caramel-light) !important; color: var(--espresso) !important; }
+
+  /* HERO */
+  .hero {
+    position: relative;
+    min-height: 92vh;
+    display: flex; align-items: center;
+    padding: 4rem 2rem 4rem;
+    overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse 70% 60% at 70% 50%, rgba(200,135,58,0.08) 0%, transparent 60%),
+                radial-gradient(ellipse 50% 80% at 20% 80%, rgba(107,124,92,0.06) 0%, transparent 60%);
+  }
+  .hero-content { position: relative; z-index: 2; max-width: 560px; }
+  .hero-eyebrow {
+    font-size: 0.7rem; font-weight: 600;
+    letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--caramel);
+    margin-bottom: 1.5rem;
+    display: flex; align-items: center; gap: 0.75rem;
+  }
+  .hero-eyebrow::before {
+    content: '';
+    display: block; width: 32px; height: 1px;
+    background: var(--caramel);
+  }
+  .hero-h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.8rem, 6vw, 4.2rem);
+    font-weight: 700;
+    line-height: 1.1;
+    color: var(--cream);
+    margin-bottom: 1.5rem;
+  }
+  .hero-h1 em {
+    color: var(--caramel);
+    font-style: italic;
+  }
+  .hero-sub {
+    font-size: 1rem; font-weight: 300;
+    color: var(--muted);
+    line-height: 1.7;
+    max-width: 420px;
+    margin-bottom: 2.5rem;
+  }
+  .hero-actions { display: flex; gap: 1rem; align-items: center; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--caramel);
+    color: var(--espresso);
+    border: none;
+    padding: 0.85rem 2rem;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.85rem; font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    cursor: pointer;
+    border-radius: 2px;
+    transition: background 0.2s, transform 0.15s;
+  }
+  .btn-primary:hover { background: var(--caramel-light); transform: translateY(-1px); }
+  .btn-ghost {
+    background: transparent;
+    color: var(--cream);
+    border: 0.5px solid rgba(242,232,220,0.3);
+    padding: 0.85rem 2rem;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.85rem; font-weight: 500;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    cursor: pointer;
+    border-radius: 2px;
+    transition: border-color 0.2s, color 0.2s;
+  }
+  .btn-ghost:hover { border-color: var(--caramel); color: var(--caramel); }
+
+  /* Steam animation */
+  .hero-visual {
+    position: absolute; right: 6%; top: 50%; transform: translateY(-50%);
+    width: 280px; height: 360px;
+    display: flex; flex-direction: column; align-items: center; justify-content: flex-end;
+    pointer-events: none;
+  }
+  .coffee-cup-svg { width: 180px; opacity: 0.9; }
+  .steam-container {
+    position: absolute; bottom: 155px; left: 50%; transform: translateX(-50%);
+    width: 80px; height: 100px;
+    overflow: visible;
+  }
+  .steam-line {
+    position: absolute;
+    width: 2px; height: 40px;
+    border-radius: 2px;
+    background: linear-gradient(to top, rgba(242,232,220,0.5), transparent);
+    animation: steamRise 2.5s ease-in-out infinite;
+    transform-origin: bottom center;
+  }
+  .steam-line:nth-child(1) { left: 10px; animation-delay: 0s; }
+  .steam-line:nth-child(2) { left: 35px; animation-delay: 0.8s; height: 55px; }
+  .steam-line:nth-child(3) { left: 60px; animation-delay: 1.6s; height: 35px; }
+  @keyframes steamRise {
+    0% { opacity: 0; transform: translateY(0) scaleX(1); }
+    30% { opacity: 0.7; }
+    100% { opacity: 0; transform: translateY(-60px) scaleX(1.8); }
+  }
+
+  /* STATS */
+  .stats-bar {
+    display: flex; gap: 0;
+    border-top: 0.5px solid var(--border-warm);
+    border-bottom: 0.5px solid var(--border-warm);
+  }
+  .stat-item {
+    flex: 1; padding: 1.5rem 2rem;
+    border-right: 0.5px solid var(--border-warm);
+    text-align: center;
+  }
+  .stat-item:last-child { border-right: none; }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem; font-weight: 700;
+    color: var(--caramel);
+    display: block;
+  }
+  .stat-label {
+    font-size: 0.7rem; font-weight: 500;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--muted);
+    margin-top: 0.25rem;
+    display: block;
+  }
+
+  /* MENU SECTION */
+  .section { padding: 5rem 2rem; }
+  .section-label {
+    font-size: 0.68rem; font-weight: 600;
+    letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--caramel);
+    margin-bottom: 0.75rem;
+    display: flex; align-items: center; gap: 0.5rem;
+  }
+  .section-label::after {
+    content: ''; flex: 1; height: 0.5px;
+    background: var(--border-warm);
+    max-width: 80px;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 4vw, 2.6rem);
+    font-weight: 700; line-height: 1.2;
+    color: var(--cream);
+    margin-bottom: 0.5rem;
+  }
+  .section-title em { color: var(--caramel); font-style: italic; }
+
+  /* Category tabs */
+  .menu-tabs {
+    display: flex; gap: 0.5rem;
+    margin: 2rem 0 2.5rem;
+    overflow-x: auto;
+    padding-bottom: 0.5rem;
+  }
+  .menu-tab {
+    padding: 0.5rem 1.2rem;
+    font-size: 0.75rem; font-weight: 500;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    border: 0.5px solid var(--border-warm);
+    background: transparent; color: var(--muted);
+    cursor: pointer; border-radius: 2px;
+    transition: all 0.2s;
+    white-space: nowrap;
+  }
+  .menu-tab.active, .menu-tab:hover {
+    background: var(--caramel); color: var(--espresso);
+    border-color: var(--caramel);
+    font-weight: 600;
+  }
+
+  /* Menu grid */
+  .menu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 1.5rem;
+  }
+  .menu-card {
+    background: rgba(255,255,255,0.03);
+    border: 0.5px solid var(--border-warm);
+    border-radius: 4px;
+    padding: 1.5rem;
+    cursor: pointer;
+    transition: all 0.25s;
+    position: relative;
+    overflow: hidden;
+  }
+  .menu-card::before {
+    content: ''; position: absolute;
+    inset: 0; background: linear-gradient(135deg, rgba(200,135,58,0.05) 0%, transparent 60%);
+    opacity: 0; transition: opacity 0.25s;
+  }
+  .menu-card:hover { border-color: rgba(200,135,58,0.5); transform: translateY(-2px); }
+  .menu-card:hover::before { opacity: 1; }
+  .card-emoji { font-size: 2rem; margin-bottom: 1rem; display: block; }
+  .card-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem; font-weight: 600;
+    color: var(--cream);
+    margin-bottom: 0.5rem;
+  }
+  .card-desc {
+    font-size: 0.8rem; line-height: 1.6;
+    color: var(--muted);
+    margin-bottom: 1rem;
+  }
+  .card-footer { display: flex; align-items: center; justify-content: space-between; }
+  .card-price {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem; font-weight: 600;
+    color: var(--caramel);
+  }
+  .card-badge {
+    font-size: 0.65rem; font-weight: 600;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    padding: 0.25rem 0.6rem;
+    border-radius: 2px;
+  }
+  .badge-new { background: rgba(107,124,92,0.2); color: var(--sage); }
+  .badge-hot { background: rgba(200,135,58,0.15); color: var(--caramel); }
+
+  /* EXPERIENCE SECTION */
+  .experience-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 1.5rem; margin-top: 2.5rem;
+  }
+  .exp-card {
+    background: rgba(255,255,255,0.02);
+    border: 0.5px solid var(--border-warm);
+    border-radius: 4px; padding: 2rem;
+    transition: border-color 0.2s;
+  }
+  .exp-card:hover { border-color: rgba(200,135,58,0.4); }
+  .exp-icon {
+    width: 44px; height: 44px;
+    background: rgba(200,135,58,0.12);
+    border: 0.5px solid var(--border-warm);
+    border-radius: 2px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.3rem;
+    margin-bottom: 1.25rem;
+  }
+  .exp-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem; font-weight: 600;
+    color: var(--cream); margin-bottom: 0.5rem;
+  }
+  .exp-desc { font-size: 0.82rem; line-height: 1.7; color: var(--muted); }
+
+  /* FIND US */
+  .find-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-top: 2.5rem; }
+  .find-input-wrap { position: relative; margin-bottom: 1.25rem; }
+  .find-input {
+    width: 100%;
+    background: rgba(255,255,255,0.04);
+    border: 0.5px solid var(--border-warm);
+    color: var(--cream);
+    padding: 0.75rem 1rem;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.85rem;
+    border-radius: 2px;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .find-input::placeholder { color: var(--muted); }
+  .find-input:focus { border-color: var(--caramel); }
+  .stores-list { display: flex; flex-direction: column; gap: 0.75rem; }
+  .store-item {
+    display: flex; align-items: flex-start; gap: 1rem;
+    padding: 1rem;
+    background: rgba(255,255,255,0.02);
+    border: 0.5px solid var(--border-warm);
+    border-radius: 4px;
+    cursor: pointer; transition: all 0.2s;
+  }
+  .store-item:hover { border-color: rgba(200,135,58,0.4); }
+  .store-dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: var(--caramel); margin-top: 5px; flex-shrink: 0;
+  }
+  .store-name { font-size: 0.9rem; font-weight: 500; color: var(--cream); }
+  .store-addr { font-size: 0.75rem; color: var(--muted); margin-top: 0.2rem; }
+  .store-open { font-size: 0.7rem; color: var(--sage); margin-top: 0.2rem; }
+  .map-placeholder {
+    background: rgba(255,255,255,0.02);
+    border: 0.5px solid var(--border-warm);
+    border-radius: 4px;
+    height: 100%; min-height: 280px;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center; gap: 1rem;
+  }
+  .map-icon { font-size: 2.5rem; opacity: 0.4; }
+  .map-text { font-size: 0.8rem; color: var(--muted); text-align: center; }
+
+  /* FOOTER */
+  .ccd-footer {
+    border-top: 0.5px solid var(--border-warm);
+    padding: 2.5rem 2rem;
+    display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 1rem;
+  }
+  .footer-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem; color: var(--caramel); font-weight: 700;
+  }
+  .footer-tagline { font-size: 0.75rem; color: var(--muted); margin-top: 0.2rem; font-style: italic; }
+  .footer-links { display: flex; gap: 1.5rem; }
+  .footer-links a { font-size: 0.75rem; color: var(--muted); text-decoration: none; cursor: pointer; }
+  .footer-links a:hover { color: var(--caramel); }
+
+  /* Divider */
+  .section-divider { height: 0.5px; background: var(--border-warm); margin: 0 2rem; }
+
+  /* Cursor glow */
+  #cursor-glow {
+    position: fixed; pointer-events: none; z-index: 9999;
+    width: 300px; height: 300px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(200,135,58,0.06) 0%, transparent 70%);
+    transform: translate(-50%, -50%);
+    transition: opacity 0.3s;
+    opacity: 0;
+  }
+
+  @media (max-width: 640px) {
+    .hero-visual { display: none; }
+    .experience-grid { grid-template-columns: 1fr; }
+    .find-grid { grid-template-columns: 1fr; }
+    .nav-links { display: none; }
+    .stats-bar { flex-wrap: wrap; }
+  }
+</style>
+
+<div id="cursor-glow"></div>
+
+<div class="ccd-wrap">
+
+  <!-- NAV -->
+  <nav class="ccd-nav">
+    <div class="nav-logo">Café Coffee Day <span>— CCD</span></div>
+    <ul class="nav-links">
+      <li><a href="#">Menu</a></li>
+      <li><a href="#">Stores</a></li>
+      <li><a href="#">Loyalty</a></li>
+      <li><a href="#">CCD App</a></li>
+      <li><a class="nav-cta" href="#">Order Now</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-content">
+      <p class="hero-eyebrow">Est. 1996 · India's Favourite Café</p>
+      <h1 class="hero-h1">A Lot Can Happen<br><em>Over Coffee.</em></h1>
+      <p class="hero-sub">From the slopes of Chikmagalur to your cup — hand-picked Arabica beans, brewed to perfection at over 470 cafés across India.</p>
+      <div class="hero-actions">
+        <button class="btn-primary">Explore Menu</button>
+        <button class="btn-ghost">Find a Café</button>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="steam-container">
+        <div class="steam-line"></div>
+        <div class="steam-line"></div>
+        <div class="steam-line"></div>
+      </div>
+      <svg class="coffee-cup-svg" viewBox="0 0 180 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect x="20" y="60" width="130" height="110" rx="8" fill="#2D1A10" stroke="#C8873A" stroke-width="1.5"/>
+        <rect x="30" y="70" width="110" height="8" rx="4" fill="#C8873A" opacity="0.4"/>
+        <ellipse cx="85" cy="60" rx="65" ry="12" fill="#3A2016"/>
+        <ellipse cx="85" cy="60" rx="50" ry="8" fill="#C8873A" opacity="0.3"/>
+        <path d="M150 90 C170 90 175 120 150 120" stroke="#C8873A" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+        <rect x="20" y="170" width="130" height="14" rx="4" fill="#C8873A" opacity="0.2"/>
+        <text x="85" y="130" text-anchor="middle" font-family="Georgia,serif" font-size="11" fill="#C8873A" opacity="0.7" font-style="italic">CCD</text>
+      </svg>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <div class="stats-bar">
+    <div class="stat-item">
+      <span class="stat-num">470+</span>
+      <span class="stat-label">Cafés Nationwide</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-num">28</span>
+      <span class="stat-label">Years of Brewing</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-num">10K+</span>
+      <span class="stat-label">Acres of Estate</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-num">60+</span>
+      <span class="stat-label">Menu Items</span>
+    </div>
+  </div>
+
+  <!-- MENU -->
+  <section class="section">
+    <div class="section-label">Our Offerings</div>
+    <h2 class="section-title">Crafted for <em>Every Mood</em></h2>
+
+    <div class="menu-tabs" id="menuTabs">
+      <button class="menu-tab active" data-cat="hot">Hot Beverages</button>
+      <button class="menu-tab" data-cat="cold">Cold Coffees</button>
+      <button class="menu-tab" data-cat="food">Snacks & Food</button>
+      <button class="menu-tab" data-cat="tea">Teas & More</button>
+    </div>
+
+    <div class="menu-grid" id="menuGrid"></div>
+  </section>
+
+  <div class="section-divider"></div>
+
+  <!-- EXPERIENCE -->
+  <section class="section">
+    <div class="section-label">Why CCD</div>
+    <h2 class="section-title">More Than <em>Just Coffee</em></h2>
+    <div class="experience-grid">
+      <div class="exp-card">
+        <div class="exp-icon">🌱</div>
+        <div class="exp-title">Farm-to-Cup</div>
+        <p class="exp-desc">We own the entire journey — from our estates in Chikmagalur to your cup. Every sip carries the story of our land.</p>
+      </div>
+      <div class="exp-card">
+        <div class="exp-icon">📱</div>
+        <div class="exp-title">CCD Loyalty App</div>
+        <p class="exp-desc">Earn beans on every visit. Redeem for free drinks, get early access to seasonal menus, and unlock exclusive CCD member perks.</p>
+      </div>
+      <div class="exp-card">
+        <div class="exp-icon">🎶</div>
+        <div class="exp-title">The Perfect Vibe</div>
+        <p class="exp-desc">Curated playlists, warm lighting, and WiFi that works. Whether you're working, dating, or just chilling — we've set the stage.</p>
+      </div>
+      <div class="exp-card">
+        <div class="exp-icon">☕</div>
+        <div class="exp-title">Master Blends</div>
+        <p class="exp-desc">Signature espresso blends perfected over two decades. Our baristas craft each cup with precision and passion, every single time.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="section-divider"></div>
+
+  <!-- FIND US -->
+  <section class="section">
+    <div class="section-label">Store Locator</div>
+    <h2 class="section-title">Find a Café <em>Near You</em></h2>
+    <div class="find-grid">
+      <div>
+        <input class="find-input" type="text" placeholder="Enter your city or area...">
+        <div class="stores-list" id="storesList"></div>
+      </div>
+      <div class="map-placeholder">
+        <div class="map-icon">📍</div>
+        <div class="map-text">Interactive map would load here<br><small style="opacity:0.6">Powered by Google Maps API</small></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="ccd-footer">
+    <div>
+      <div class="footer-logo">Café Coffee Day</div>
+      <div class="footer-tagline">A Lot Can Happen Over Coffee.</div>
+    </div>
+    <div class="footer-links">
+      <a href="#">About Us</a>
+      <a href="#">Franchise</a>
+      <a href="#">Careers</a>
+      <a href="#">Privacy</a>
+    </div>
+  </footer>
+
+</div>
+
+<script>
+const menuData = {
+  hot: [
+    { name: 'Classic Cappuccino', desc: 'Velvety espresso, steamed milk, rich microfoam — the OG.', price: '₹149', badge: 'hot', emoji: '☕' },
+    { name: 'Café Latte', desc: 'Smooth, creamy, and endlessly comforting. A daily ritual.', price: '₹159', badge: null, emoji: '🥛' },
+    { name: 'Black Eye', desc: 'Double espresso dripped over hot filter coffee. Serious fuel.', price: '₹139', badge: 'hot', emoji: '🖤' },
+    { name: 'Hazelnut Latte', desc: 'Our latte elevated with roasted hazelnut. Sweet, nutty, perfect.', price: '₹179', badge: 'new', emoji: '✨' },
+  ],
+  cold: [
+    { name: 'Cold Brew', desc: 'Steeped 18 hours, served over ice. Smooth with zero bitterness.', price: '₹189', badge: 'new', emoji: '🧊' },
+    { name: 'Frappe', desc: 'Blended coffee, ice, and cream — India\'s favourite summer escape.', price: '₹199', badge: 'hot', emoji: '🥤' },
+    { name: 'Iced Caramel Latte', desc: 'Espresso, milk, caramel drizzle, and a whole lot of ice.', price: '₹199', badge: null, emoji: '🍮' },
+    { name: 'Choco Shake', desc: 'Belgian chocolate blended with our signature cold brew. Sinful.', price: '₹219', badge: null, emoji: '🍫' },
+  ],
+  food: [
+    { name: 'Veg Club Sandwich', desc: 'Triple-decker, loaded veggies, toasted to golden perfection.', price: '₹179', badge: null, emoji: '🥪' },
+    { name: 'Chicken Tikka Wrap', desc: 'Spiced tikka, mint chutney, onions — café food done right.', price: '₹229', badge: 'hot', emoji: '🌯' },
+    { name: 'Blueberry Muffin', desc: 'Baked fresh, bursting with blueberries. Pairs perfectly with a latte.', price: '₹99', badge: 'new', emoji: '🫐' },
+    { name: 'Cheese Corn Croissant', desc: 'Flaky, buttery, filled with sweet corn and melted cheese.', price: '₹139', badge: null, emoji: '🥐' },
+  ],
+  tea: [
+    { name: 'Masala Chai', desc: 'The classic — ginger, cardamom, strong tea. Nostalgic every time.', price: '₹89', badge: null, emoji: '🍵' },
+    { name: 'Green Tea', desc: 'Light, fragrant, and calming. Because not every day needs espresso.', price: '₹99', badge: 'new', emoji: '🌿' },
+    { name: 'Iced Lemon Tea', desc: 'Tangy, refreshing, and dangerously easy to drink too fast.', price: '₹129', badge: null, emoji: '🍋' },
+    { name: 'Rose Cold Brew Tea', desc: 'Cold-brewed black tea with rose essence. Floral and refreshing.', price: '₹149', badge: 'new', emoji: '🌹' },
+  ]
+};
+
+const stores = [
+  { name: 'Connaught Place', addr: '12 Inner Circle, CP, New Delhi', open: 'Open until 11:00 PM' },
+  { name: 'Lajpat Nagar', addr: 'Central Market, Lajpat Nagar II', open: 'Open until 10:30 PM' },
+  { name: 'Sector 18, Noida', addr: 'Atta Market, Sector 18', open: 'Open until 10:00 PM' },
+];
+
+function renderMenu(cat) {
+  const grid = document.getElementById('menuGrid');
+  grid.innerHTML = menuData[cat].map(item => `
+    <div class="menu-card">
+      <span class="card-emoji">${item.emoji}</span>
+      <div class="card-name">${item.name}</div>
+      <div class="card-desc">${item.desc}</div>
+      <div class="card-footer">
+        <span class="card-price">${item.price}</span>
+        ${item.badge ? `<span class="card-badge badge-${item.badge}">${item.badge === 'new' ? 'New' : 'Popular'}</span>` : ''}
+      </div>
+    </div>
+  `).join('');
+}
+
+function renderStores() {
+  document.getElementById('storesList').innerHTML = stores.map(s => `
+    <div class="store-item">
+      <div class="store-dot"></div>
+      <div>
+        <div class="store-name">${s.name}</div>
+        <div class="store-addr">${s.addr}</div>
+        <div class="store-open">${s.open}</div>
+      </div>
+    </div>
+  `).join('');
+}
+
+document.getElementById('menuTabs').addEventListener('click', e => {
+  const btn = e.target.closest('.menu-tab');
+  if (!btn) return;
+  document.querySelectorAll('.menu-tab').forEach(t => t.classList.remove('active'));
+  btn.classList.add('active');
+  renderMenu(btn.dataset.cat);
+});
+
+const glow = document.getElementById('cursor-glow');
+document.addEventListener('mousemove', e => {
+  glow.style.opacity = '1';
+  glow.style.left = e.clientX + 'px';
+  glow.style.top = e.clientY + 'px';
+});
+document.addEventListener('mouseleave', () => { glow.style.opacity = '0'; });
+
+renderMenu('hot');
+renderStores();
+</script>
